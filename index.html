@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English & Tea — A1–A2 Summer Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ec;
+    --parchment: #f5e9d3;
+    --tea-brown: #8b5e3c;
+    --tea-dark: #4a2c17;
+    --tea-light: #c9956a;
+    --sage: #7a8c6e;
+    --sage-light: #b5c4a8;
+    --dusty-rose: #c4847a;
+    --gold: #c9a84c;
+    --ink: #2c1f14;
+    --muted: #7a6a5a;
+    --white: #fffdf9;
+    --border: rgba(139,94,60,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--tea-dark);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(196,132,122,0.12) 0%, transparent 50%);
+    color: var(--cream);
+    padding: 70px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+  .hero-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero h1 em { font-style: italic; color: var(--tea-light); }
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(253,246,236,0.7);
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(253,246,236,0.6);
+    letter-spacing: 0.5px;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+  .hero-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+  .tea-steam {
+    position: absolute; right: 60px; bottom: 20px; opacity: 0.06;
+    font-size: 120px; line-height: 1;
+  }
+
+  /* ── NAV ── */
+  .toc-bar {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 32px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .toc-bar a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc-bar a:hover { color: var(--tea-brown); border-bottom-color: var(--tea-brown); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+  .section { padding: 60px 0 40px; }
+  .section + .section { border-top: 1px solid var(--border); }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex; align-items: flex-start; gap: 20px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--parchment);
+    line-height: 1;
+    min-width: 48px;
+    position: relative; top: -4px;
+    -webkit-text-stroke: 1.5px var(--tea-light);
+  }
+  .section-titles h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--tea-dark);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .section-titles p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px; margin-bottom: 28px;
+  }
+  .overview-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 22px 20px;
+  }
+  .overview-card .card-icon { font-size: 26px; margin-bottom: 10px; }
+  .overview-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--tea-dark); margin-bottom: 6px;
+  }
+  .overview-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .objectives-list {
+    background: var(--tea-dark);
+    border-radius: 10px;
+    padding: 28px 32px;
+    color: var(--cream);
+  }
+  .objectives-list h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; margin-bottom: 16px;
+    color: var(--gold);
+  }
+  .objectives-list ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .objectives-list li { font-size: 14px; padding-left: 18px; position: relative; color: rgba(253,246,236,0.85); }
+  .objectives-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 10px; top: 4px; }
+  @media(max-width:600px){ .objectives-list ul { grid-template-columns: 1fr; } }
+
+  /* ── LESSON DAYS ── */
+  .week-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--tea-light);
+    margin: 40px 0 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .week-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .lesson-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--tea-light);
+    border-radius: 10px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+  .lesson-card.culture { border-left-color: var(--sage); }
+  .lesson-card.outing  { border-left-color: var(--dusty-rose); }
+
+  .lesson-head {
+    padding: 18px 24px;
+    background: var(--parchment);
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; user-select: none;
+    gap: 12px;
+  }
+  .lesson-head:hover { background: #eddfc4; }
+  .lesson-info { display: flex; align-items: center; gap: 14px; flex: 1; }
+  .day-tag {
+    background: var(--tea-brown);
+    color: var(--cream);
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    padding: 3px 10px; border-radius: 3px; white-space: nowrap;
+  }
+  .lesson-card.culture .day-tag { background: var(--sage); }
+  .lesson-card.outing  .day-tag { background: var(--dusty-rose); }
+  .lesson-title-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--tea-dark);
+  }
+  .lesson-subtitle {
+    font-family: 'Lora', serif; font-style: italic;
+    font-size: 12px; color: var(--muted); margin-top: 1px;
+  }
+  .lesson-toggle {
+    font-size: 18px; color: var(--tea-light); transition: transform 0.3s;
+    min-width: 20px; text-align: center;
+  }
+  .lesson-card.open .lesson-toggle { transform: rotate(180deg); }
+  .lesson-body { display: none; padding: 24px; }
+  .lesson-card.open .lesson-body { display: block; }
+
+  .activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media(max-width:640px){ .activity-grid { grid-template-columns: 1fr; } }
+
+  .activity-block {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .activity-block.full { grid-column: 1 / -1; }
+  .activity-block .act-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--tea-light);
+    margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+  }
+  .activity-block.tea-moment { background: #fef3e2; border-color: #e8c88a; }
+  .activity-block.tea-moment .act-label { color: var(--gold); }
+  .activity-block h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700; color: var(--tea-dark); margin-bottom: 6px;
+  }
+  .activity-block p, .activity-block li {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+  }
+  .activity-block ul { list-style: none; padding: 0; }
+  .activity-block li { padding-left: 14px; position: relative; margin-bottom: 2px; }
+  .activity-block li::before { content: '·'; position: absolute; left: 4px; color: var(--tea-light); }
+
+  .vocab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 12px; color: var(--tea-dark); font-weight: 600;
+  }
+
+  .timing-row {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .time-pill {
+    background: var(--tea-dark); color: var(--cream);
+    font-size: 11px; padding: 3px 10px; border-radius: 20px;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ── SPECIAL SECTIONS ── */
+  .recipe-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .recipe-head {
+    background: var(--tea-brown);
+    color: var(--cream); padding: 20px 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .recipe-head .recipe-icon { font-size: 32px; }
+  .recipe-head h3 { font-family: 'Playfair Display', serif; font-size: 20px; }
+  .recipe-head p { font-size: 13px; opacity: 0.75; font-style: italic; }
+  .recipe-body { padding: 24px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; }
+  @media(max-width:580px){ .recipe-body { grid-template-columns: 1fr; } }
+  .recipe-body h4 {
+    font-family: 'Playfair Display', serif; font-size: 14px;
+    color: var(--tea-dark); margin-bottom: 10px;
+    border-bottom: 1px solid var(--border); padding-bottom: 6px;
+  }
+  .recipe-body ol, .recipe-body ul { padding-left: 18px; }
+  .recipe-body li { font-size: 13px; color: var(--muted); margin-bottom: 5px; line-height: 1.5; }
+
+  .cultural-note {
+    background: var(--sage-light);
+    border-left: 4px solid var(--sage);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+  .cultural-note .cn-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage); margin-bottom: 6px;
+  }
+  .cultural-note p { font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+  .song-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+    margin-bottom: 16px;
+    display: grid; grid-template-columns: auto 1fr; gap: 20px;
+    align-items: start;
+  }
+  .song-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--tea-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .song-card h4 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--tea-dark); margin-bottom: 4px; }
+  .song-card .artist { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .song-card .activity-tag {
+    display: inline-block; background: var(--parchment);
+    border: 1px solid var(--border); border-radius: 4px;
+    font-size: 11px; font-weight: 600; color: var(--tea-brown);
+    padding: 2px 8px; margin-right: 6px; margin-bottom: 4px;
+  }
+  .song-card p { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  .poem-box {
+    background: var(--tea-dark);
+    border-radius: 12px; padding: 36px 40px;
+    color: var(--cream); text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .poem-box::before {
+    content: '"';
+    position: absolute; top: -20px; left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 180px; color: rgba(201,168,76,0.08);
+    line-height: 1;
+  }
+  .poem-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .poem-lines { font-family: 'Lora', serif; font-style: italic; font-size: 17px; line-height: 2; margin-bottom: 20px; }
+  .poem-author { font-size: 12px; color: rgba(253,246,236,0.5); letter-spacing: 2px; }
+
+  .roleplay-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 24px; margin-bottom: 14px;
+    display: flex; gap: 16px;
+  }
+  .roleplay-card .rp-num {
+    font-family: 'Playfair Display', serif; font-size: 32px;
+    color: var(--parchment); -webkit-text-stroke: 1px var(--tea-light);
+    min-width: 36px; line-height: 1;
+  }
+  .roleplay-card h4 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--tea-dark); margin-bottom: 6px; }
+  .roleplay-card p { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .roleplay-card .phrases { display: flex; flex-wrap: wrap; gap: 6px; }
+  .phrase-chip {
+    background: var(--parchment); border: 1px solid var(--border);
+    border-radius: 4px; padding: 3px 10px; font-size: 12px;
+    color: var(--tea-dark); font-style: italic;
+  }
+
+  .outing-section {
+    background: linear-gradient(135deg, #4a2c17 0%, #7a4a2a 100%);
+    border-radius: 16px; padding: 36px; color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  .outing-section::after {
+    content: '🌊';
+    position: absolute; right: 30px; top: 30px; font-size: 60px; opacity: 0.12;
+  }
+  .outing-section h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; }
+  .outing-section .outing-sub { font-style: italic; color: var(--tea-light); font-size: 14px; margin-bottom: 24px; }
+  .outing-phases { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width:620px){ .outing-phases { grid-template-columns: 1fr; } }
+  .outing-phase { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 18px; }
+  .outing-phase h4 { font-family: 'Playfair Display', serif; font-size: 14px; color: var(--gold); margin-bottom: 10px; }
+  .outing-phase ul { list-style: none; }
+  .outing-phase li { font-size: 12.5px; color: rgba(253,246,236,0.8); padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .outing-phase li::before { content: '→'; position: absolute; left: 0; color: var(--tea-light); font-size: 10px; }
+
+  .teacher-tip {
+    background: #f0f4ec;
+    border: 1px solid var(--sage-light);
+    border-left: 4px solid var(--sage);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px; margin-bottom: 14px;
+  }
+  .teacher-tip .tt-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sage); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .teacher-tip p { font-size: 13px; color: var(--ink); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--tea-dark);
+    color: rgba(253,246,236,0.5);
+    text-align: center; padding: 32px;
+    font-size: 12px; letter-spacing: 0.5px;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── PRINT ── */
+  @media print {
+    .toc-bar { display: none; }
+    .lesson-body { display: block !important; }
+    .lesson-toggle { display: none; }
+    body { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">A1–A2 Adult Summer Course · 30 Hours</div>
+  <h1><em>English</em> &amp; Tea</h1>
+  <p class="hero-sub">Where language grows in good company, with a warm cup in hand.</p>
+  <div class="hero-meta">
+    <span><span class="dot"></span>6 Weeks · 5 Sessions Each</span>
+    <span><span class="dot"></span>90 Minutes Per Session</span>
+    <span><span class="dot"></span>Speaking &amp; Culture Focus</span>
+    <span><span class="dot"></span>Funchal, Madeira</span>
+  </div>
+  <div class="tea-steam">☕</div>
+</header>
+
+<!-- NAV -->
+<nav class="toc-bar">
+  <a href="#overview">Overview</a>
+  <a href="#week1">Week 1</a>
+  <a href="#week2">Week 2</a>
+  <a href="#week3">Week 3</a>
+  <a href="#week4">Week 4</a>
+  <a href="#week5">Week 5</a>
+  <a href="#week6">Week 6</a>
+  <a href="#recipes">Recipes</a>
+  <a href="#songs">Songs</a>
+  <a href="#poem">Poem</a>
+  <a href="#roleplay">Roleplay</a>
+  <a href="#outing">Outing</a>
+  <a href="#teacher">Teacher Tips</a>
+</nav>
+
+<main class="container">
+
+<!-- ═══════════════════════════════════════ SECTION 1: OVERVIEW -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-titles">
+      <h2>Course Overview</h2>
+      <p>Who it's for, what it does, and why it works</p>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="overview-card">
+      <div class="card-icon">👤</div>
+      <h4>Target Students</h4>
+      <p>Adults at A1–A2 level. No or little prior English. Motivated by social connection and real-life use. Comfortable learning at a relaxed pace.</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">🎯</div>
+      <h4>General Objectives</h4>
+      <p>Build confidence to communicate in everyday English. Understand and use simple, practical phrases in real situations.</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">🌍</div>
+      <h4>Cultural Exposure</h4>
+      <p>Explore British daily life, tea traditions, politeness customs, and simple social rituals through fun, engaging activities.</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">🗣️</div>
+      <h4>Skills Focus</h4>
+      <p>Speaking and listening come first. Reading and writing are always short and purposeful. Fluency over perfection — always.</p>
+    </div>
+  </div>
+
+  <div class="objectives-list">
+    <h3>By the end of the course, students will be able to…</h3>
+    <ul>
+      <li>Greet people and introduce themselves</li>
+      <li>Order tea, coffee, and food in a café</li>
+      <li>Talk about likes, dislikes, and daily routines</li>
+      <li>Ask and answer simple questions</li>
+      <li>Describe people, places, and things</li>
+      <li>Use polite expressions and small talk</li>
+      <li>Understand short, simple spoken English</li>
+      <li>Navigate a real outing in English (café, market)</li>
+      <li>Talk about British tea culture with confidence</li>
+      <li>Feel proud, comfortable, and enthusiastic about English</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION 2: WEEK 1 -->
+<section class="section" id="week1">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-titles">
+      <h2>Week One — Hello &amp; Welcome!</h2>
+      <p>Greetings, introductions, and your first cup of tea</p>
+    </div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="lesson-card open">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 1</span>
+        <div>
+          <div class="lesson-title-text">Hello! Nice to Meet You ☕</div>
+          <div class="lesson-subtitle">Greetings · Introductions · Names</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="timing-row">
+        <span class="time-pill">⏱ 90 min total</span>
+        <span class="time-pill">🔥 Warm-up: 10 min</span>
+        <span class="time-pill">📚 Vocab: 15 min</span>
+        <span class="time-pill">💬 Speaking: 20 min</span>
+        <span class="time-pill">☕ Tea Moment: 15 min</span>
+      </div>
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Name Ball Game</h5>
+          <p>Students sit in a circle. Teacher holds a soft ball and says "Hello, I'm [name]!" and throws to a student. That student says their name and throws to someone else. Keep going until everyone has spoken at least twice. Energising and low-pressure!</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Greetings &amp; Pleasantries</h5>
+          <div class="vocab-chips">
+            <span class="chip">Hello / Hi</span>
+            <span class="chip">Good morning</span>
+            <span class="chip">Nice to meet you</span>
+            <span class="chip">My name is…</span>
+            <span class="chip">How are you?</span>
+            <span class="chip">Fine, thanks!</span>
+            <span class="chip">Goodbye / Bye</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>"To be" — I am / My name is</h5>
+          <ul>
+            <li>"I am Maria." → "I'm Maria."</li>
+            <li>"My name is João."</li>
+            <li>"Are you from Madeira?" → "Yes, I am!"</li>
+            <li>Simple question: "What's your name?"</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Mingle &amp; Meet</h5>
+          <p>Students walk around and greet as many classmates as possible using the target phrases. They write down 3 names they meet. Teacher models the dialogue first on the board: "Hello! I'm _. What's your name? Nice to meet you, _!"</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>What's YOUR Tea? — First Sip Discussion</h5>
+          <p>Teacher makes or provides simple tea (or shows images of different British teas). Introduce: <strong>black tea, green tea, herbal tea, milk, sugar, teabag.</strong> Ask students: "Do you like tea?" "Tea or coffee?" Students answer simply and in English. Warm, social, zero pressure.</p>
+          <div class="vocab-chips" style="margin-top:10px">
+            <span class="chip">I like tea</span>
+            <span class="chip">I don't like coffee</span>
+            <span class="chip">Yes / No, thank you</span>
+            <span class="chip">With milk, please</span>
+          </div>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎬 Wrap-Up</div>
+          <h5>Exit Ticket — "One Thing I Remember"</h5>
+          <p>Each student says ONE English word or phrase they remember from today. Teacher writes them all on the board. Celebrate: "Great English today! Well done!" Students leave with a small card: "Hello! My name is ___. Nice to meet you!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 2</span>
+        <div>
+          <div class="lesson-title-text">Where Are You From? 🗺️</div>
+          <div class="lesson-subtitle">Countries · Nationalities · Small Talk</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Flag Flash Cards</h5>
+          <p>Show images of flags (UK, Portugal, Spain, Brazil, France, USA). Students shout out the country name. Teach "I am from ___. I am Portuguese / British / Brazilian." Fun and visual!</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Countries &amp; Nationalities</h5>
+          <div class="vocab-chips">
+            <span class="chip">England / English</span>
+            <span class="chip">Portugal / Portuguese</span>
+            <span class="chip">I'm from…</span>
+            <span class="chip">Where are you from?</span>
+            <span class="chip">I live in…</span>
+            <span class="chip">city / town / island</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Questions with "Where"</h5>
+          <ul>
+            <li>"Where are you from?" → "I'm from Madeira."</li>
+            <li>"Where do you live?" → "I live in Funchal."</li>
+            <li>Negation: "I'm not from Lisbon."</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Map Interview</h5>
+          <p>Put a simple world map on the board. Students interview each other (3 questions each) and mark where their partners are from. "Where are you from?" "I'm from ___!" Share with the class.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>British Tea Culture — Introduction</h5>
+          <p><strong>Cultural Note:</strong> In Britain, tea is not just a drink — it's a way of being friendly. People say "Do you want a cup of tea?" to welcome guests, in difficult moments, and just to chat. Share this and ask: "In Portugal/your country, what do people drink when they are being friendly?" Simple, open discussion.</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">👂 Listening</div>
+          <h5>Simple Dialogue — "At the Café"</h5>
+          <p>Teacher reads a short, slow dialogue twice: <em>"Hello! Table for two, please. Yes! Would you like tea or coffee? Tea, please. Milk? Yes, please. Thank you!"</em> Students answer 3 questions: Who is speaking? What do they order? Do they want milk? Discuss together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 3</span>
+        <div>
+          <div class="lesson-title-text">Numbers, Time &amp; Tea Time 🕑</div>
+          <div class="lesson-subtitle">Numbers 1–100 · Times of Day · Daily Routine</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Number Clap Game</h5>
+          <p>Students sit in a circle. Count 1–30. But every time it's a number with "3" (3, 13, 23, 30), they CLAP instead of speaking. Great for attention, laughs, and numbers!</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Numbers &amp; Time</h5>
+          <div class="vocab-chips">
+            <span class="chip">1–20 (core)</span>
+            <span class="chip">What time is it?</span>
+            <span class="chip">It's three o'clock</span>
+            <span class="chip">morning / afternoon</span>
+            <span class="chip">half past / quarter to</span>
+            <span class="chip">early / late</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Present Simple — Daily Routine</h5>
+          <ul>
+            <li>"I wake up at 7 o'clock."</li>
+            <li>"I have tea at 4 pm." ← British tradition!</li>
+            <li>"She goes to work at 8:30."</li>
+            <li>Question: "What time do you ___?"</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>My Daily Routine Chain</h5>
+          <p>Students describe their day in 3 sentences. Teacher provides a skeleton: "I wake up at _. I have breakfast at _. I go to bed at _." Students share in pairs, then groups listen and compare: "We both wake up at 7!"</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Afternoon Tea — The British Tradition ☕</h5>
+          <p>Discuss: In Britain, "Afternoon Tea" is at 4 pm — with tea, sandwiches, and scones! (Show photos.) It started in the 1800s with Anna, Duchess of Bedford, who was hungry between lunch and dinner. Ask: "What time do YOU have tea or coffee? Do you have a snack? What do you eat?" Lovely, warm conversation — let it flow!</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎬 Wrap-Up</div>
+          <h5>Clock Drawing Activity</h5>
+          <p>Each student draws a simple clock face and writes 3 times that are important in their day. They tell their partner: "At ___ o'clock I ___." Simple, visual, and personal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 4</span>
+        <div>
+          <div class="lesson-title-text">I Like Tea! — Likes &amp; Dislikes 👍👎</div>
+          <div class="lesson-subtitle">Preferences · Food &amp; Drink Vocabulary</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Thumbs Up / Thumbs Down</h5>
+          <p>Teacher holds up picture cards (tea, coffee, pizza, rain, cats, football). Students show thumbs up or down. Teach "I love it! / I like it / I don't like it / I hate it!" — a great energy starter.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Food, Drink &amp; Flavours</h5>
+          <div class="vocab-chips">
+            <span class="chip">sweet / bitter / strong</span>
+            <span class="chip">milk / lemon / sugar</span>
+            <span class="chip">biscuit / scone / cake</span>
+            <span class="chip">hot / cold / warm</span>
+            <span class="chip">delicious / nice</span>
+            <span class="chip">I prefer…</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Like + -ing / Like + noun</h5>
+          <ul>
+            <li>"I like tea." / "I don't like coffee."</li>
+            <li>"I love drinking tea in the morning."</li>
+            <li>"Do you like ___?" → "Yes, I do / No, I don't."</li>
+            <li>"I prefer tea to coffee."</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Find Someone Who…</h5>
+          <p>Students walk around with a bingo grid: "Find someone who likes green tea / hates coffee / loves biscuits / drinks tea in the morning." They ask classmates and write names. Share findings with the group.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Tea Tasting! ☕🍃</h5>
+          <p>If possible, bring 2–3 types of tea (black, green, chamomile). Students taste and describe: "This is sweet." "This is strong." "I like this one!" "I prefer the green tea." Use the vocabulary from today. This is a highlight session — fun, sensory, and memorable. No tea? Use pictures and descriptions!</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">👂 Listening</div>
+          <h5>Song Activity — "Can't Help Falling in Love" (Simple version)</h5>
+          <p>Play a slow, clear version. First listen: just enjoy. Second listen: students listen for words they know. Third: gap-fill worksheet with 8 simple words. Great for relaxed listening at A1 level.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 5</span>
+        <div>
+          <div class="lesson-title-text">Week 1 Review — Our English Café ☕</div>
+          <div class="lesson-subtitle">Review all Week 1 content in a fun café roleplay</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>True or False — About Me</h5>
+          <p>Each student says 2 sentences about themselves — one true, one false. The class guesses! "I am from Brazil." / "I love coffee." Practises all week 1 structures.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">🎭 Main Activity</div>
+          <h5>The English Café Roleplay</h5>
+          <p>Set up the classroom as a café. Half the class are "customers", half are "waiters/waitresses". Students order tea, ask questions, pay compliments. Then swap roles. Teacher circulates and helps gently.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Week 1 Celebration — Well Done!</h5>
+          <p>Enjoy tea together. Each student shares: "This week I learned ___." Teacher praises everyone warmly. Introduce the idea of a "class phrase book" — students write their favourite phrase on a sticky note and add it to a shared poster on the wall. This grows each week!</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎬 Wrap-Up</div>
+          <h5>My English Passport — Page 1</h5>
+          <p>Students receive a simple paper "passport" booklet. On page 1 they write: their name, where they're from, one thing they like, and one English word they love. They'll add to this each week. A lovely personal keepsake!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section><!-- end week1 -->
+
+<!-- ═══════════════════════════════════════ SECTION: WEEK 2 -->
+<section class="section" id="week2">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-titles">
+      <h2>Week Two — My World</h2>
+      <p>Family, home, and everyday life in English</p>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 6</span>
+        <div>
+          <div class="lesson-title-text">My Family 👨‍👩‍👧</div>
+          <div class="lesson-subtitle">Family Vocabulary · Possessives · Descriptions</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Family Tree on the Board</h5>
+          <p>Teacher draws their own (simple, fictional) family tree and talks about it: "This is my mother. Her name is Mary. She is 60. She loves tea!" Students follow along and ask questions: "How old is she?"</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Family Members</h5>
+          <div class="vocab-chips">
+            <span class="chip">mother / father</span>
+            <span class="chip">sister / brother</span>
+            <span class="chip">husband / wife</span>
+            <span class="chip">children / son / daughter</span>
+            <span class="chip">grandmother / grandfather</span>
+            <span class="chip">my / his / her / their</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Possessive Adjectives + Have got</h5>
+          <ul>
+            <li>"I have got two sisters."</li>
+            <li>"My brother is funny."</li>
+            <li>"She has got a big family."</li>
+            <li>"Have you got any brothers?" → "Yes, one."</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>My Family Photo</h5>
+          <p>Students draw or bring a family photo (or imagine one). They describe it to a partner: "This is my sister. Her name is Ana. She is 30. She lives in Lisbon." Partners ask one question. Share one family fact with the class.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Tea &amp; Family in Britain</h5>
+          <p>Cultural note: In British homes, the kettle goes on when family comes to visit. Tea is a social glue! Ask: "What do YOU do when family visits? What do you offer them? Coffee? Food?" Discussion in English with teacher support. Students are encouraged to speak — any English is great English!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 7</span>
+        <div>
+          <div class="lesson-title-text">My Home 🏠</div>
+          <div class="lesson-subtitle">Rooms · Furniture · Prepositions of Place</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Room by Room Brainstorm</h5>
+          <p>Teacher draws a house on the board (simple outline). Students call out room names and teacher labels them. "Kitchen! Living room!" Energetic class-wide activity.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>House &amp; Furniture</h5>
+          <div class="vocab-chips">
+            <span class="chip">kitchen / bedroom</span>
+            <span class="chip">living room / garden</span>
+            <span class="chip">table / chair / sofa</span>
+            <span class="chip">on / in / next to / under</span>
+            <span class="chip">window / door</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>There is / There are</h5>
+          <ul>
+            <li>"There is a table in the kitchen."</li>
+            <li>"There are two chairs."</li>
+            <li>"Is there a garden?" → "Yes, there is."</li>
+            <li>Prepositions: "The cup is on the table."</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Describe &amp; Draw</h5>
+          <p>Student A describes a simple room layout. Student B draws it (without looking). Then compare! "There is a table next to the window. There are two chairs." Swap roles. Great for listening AND speaking.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>The Perfect Tea Kitchen</h5>
+          <p>Where do YOU make tea? Students describe their kitchen and where they keep the kettle, teabags, mugs. Teach: <strong>kettle, mug, teabag, boil, pour.</strong> Teacher demonstrates with real objects or pictures. Students practise: "I boil the water. I put the teabag in the mug. I pour the water." A simple, delightful sequence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 8</span>
+        <div>
+          <div class="lesson-title-text">What Do You Do? 💼</div>
+          <div class="lesson-subtitle">Jobs · Daily Routines · Present Simple</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Job Charades</h5>
+          <p>Students mime a job. Class guesses: "Are you a doctor?" "Are you a teacher?" Great, fun energy. Teacher mimes first to demonstrate.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Jobs &amp; Work Life</h5>
+          <div class="vocab-chips">
+            <span class="chip">teacher / doctor</span>
+            <span class="chip">waiter / waitress</span>
+            <span class="chip">I work in / at…</span>
+            <span class="chip">I start at / finish at…</span>
+            <span class="chip">office / shop / school</span>
+            <span class="chip">retired / student</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Present Simple — 3rd Person</h5>
+          <ul>
+            <li>"She works in a hospital."</li>
+            <li>"He teaches English." (note the -es!)</li>
+            <li>"Does she work on Sundays?" → "No, she doesn't."</li>
+            <li>"What does he do?" → "He's a doctor."</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>My Perfect Day at Work</h5>
+          <p>Students describe a typical work day in 4 sentences: "I get up at ___. I start work at ___. At lunch I ___. I finish at ___." Then partners guess the job! Share one surprising fact about their partner's day.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Tea Break in Britain — "Builder's Tea"</h5>
+          <p>Cultural note: In the UK, "builder's tea" is strong black tea with lots of milk — it's the tea you drink on a work break! It's simple, no fuss. Ask students: "Do you have a tea or coffee break at work? When? What do you drink?" Great cultural comparison. Students love hearing real British customs like this!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 9</span>
+        <div>
+          <div class="lesson-title-text">Can You Help Me? 🙋</div>
+          <div class="lesson-subtitle">Modal "can" · Asking for Help · Polite Requests</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Can You…? Simon Says</h5>
+          <p>Teacher says "Can you clap? Can you stand up? Can you touch your nose?" Students do it! Then elicit "Yes, I can! / No, I can't." Fun and physical — gets the brain going.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Polite Expressions</h5>
+          <div class="vocab-chips">
+            <span class="chip">Can I have…?</span>
+            <span class="chip">Could you…?</span>
+            <span class="chip">Please / Thank you</span>
+            <span class="chip">Of course!</span>
+            <span class="chip">Sorry, I don't understand</span>
+            <span class="chip">Can you repeat that?</span>
+            <span class="chip">Excuse me</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Can / Can't + Infinitive</h5>
+          <ul>
+            <li>"I can speak English!" ← celebrate this!</li>
+            <li>"Can I have a tea, please?"</li>
+            <li>"Can you help me?" → "Of course!"</li>
+            <li>"I can't speak very fast yet — but I'm learning!"</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Café Requests Roleplay</h5>
+          <p>Students practise ordering: "Can I have a tea, please?" "Of course! Milk?" "Yes, please. And can I have a biscuit?" "Certainly!" Short, sharp, practised many times with different partners. Build confidence through repetition.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>The Art of British Politeness</h5>
+          <p>Cultural note: British people are famous for being very polite! They say "please" and "thank you" very often. Even in queues (lines), they are patient and say "sorry" — even when it's not their fault! Ask students: "Are Portuguese people polite? How do you ask for things politely in Portuguese?" Compare and enjoy the cultural differences.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 10</span>
+        <div>
+          <div class="lesson-title-text">Week 2 Review — Story Time 📖</div>
+          <div class="lesson-subtitle">Review · Simple Reading · Poem Introduction</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Memory Chain</h5>
+          <p>"I went to a café and I ordered…" Each student adds something. Great for memory, vocabulary recycling, and laughs when the chain gets long and silly!</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Reading Activity</div>
+          <h5>Short Simple Text — "A Day in London"</h5>
+          <p>Teacher-written 80-word text at A1 level: Mary wakes up at 7. She has tea. She goes to work. She is a teacher. At 4 pm she has a cup of tea with biscuits. She is happy. Students answer: What does Mary do? When does she have tea? Is she happy?</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Poetry + Tea — First Introduction</h5>
+          <p>Read the course poem (see Section 8) slowly together. Students listen the first time. Second time, they follow the words on a card. What words do they know? What do they feel? Very relaxed — poetry is for feeling, not testing. Students write one word they like from the poem.</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎬 Wrap-Up</div>
+          <h5>English Passport — Page 2</h5>
+          <p>Students add to their passport: their job, one thing they can do, and a drawing of their home. Share with the class. Teacher collects and returns with a small written compliment on a sticky note.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- end week2 -->
+
+<!-- ═══════════════════════════════════════ WEEK 3 -->
+<section class="section" id="week3">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-titles">
+      <h2>Week Three — Out &amp; About</h2>
+      <p>Shopping, directions, and life in the city</p>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 11</span>
+        <div>
+          <div class="lesson-title-text">Let's Go Shopping! 🛍️</div>
+          <div class="lesson-subtitle">Shopping Vocabulary · Prices · "How much?"</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>What's in My Bag?</h5>
+          <p>Teacher pulls items from a bag one by one. Students name them in English. If they don't know, teach! Items: teabag, biscuit, book, phone, keys, wallet. Fun and uses prior vocabulary.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Shopping &amp; Money</h5>
+          <div class="vocab-chips">
+            <span class="chip">How much is it?</span>
+            <span class="chip">It's £3.50</span>
+            <span class="chip">cheap / expensive</span>
+            <span class="chip">I'll take it</span>
+            <span class="chip">Do you have…?</span>
+            <span class="chip">Can I pay by card?</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>How much? + Prices</h5>
+          <ul>
+            <li>"How much is this?" → "It's two pounds fifty."</li>
+            <li>"How much are these?" (plural!)</li>
+            <li>"That's too expensive!"</li>
+            <li>"Have you got anything cheaper?"</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Class Market</h5>
+          <p>Set up a "market" — each student has 3 objects with price tags. They sell and buy from each other. "How much is this?" "Two euros." "That's cheap! I'll take it!" Noisy, fun, and full of real language use.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Tea Shops in Britain</h5>
+          <p>Show images of a traditional British tea shop. Items: pot of tea (£4), scone with cream (£3.50), Earl Grey tea (£3.80), Victoria sponge cake (£4.20). Practise: "How much is a scone?" "It's three pounds fifty." "I'd like a pot of tea and a scone, please." "That's seven pounds fifty, please."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 12</span>
+        <div>
+          <div class="lesson-title-text">Where Is It? 📍</div>
+          <div class="lesson-subtitle">Directions · Places in the City · Prepositions</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">🔥 Warm-Up</div>
+          <h5>Blindfolded Robot</h5>
+          <p>One student is "blindfolded" (eyes closed). Partner gives directions to find a classroom object: "Go forward two steps. Turn left. Stop! It's in front of you!" Fun, physical, and practical.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary Focus</div>
+          <h5>Directions &amp; Places</h5>
+          <div class="vocab-chips">
+            <span class="chip">Turn left / right</span>
+            <span class="chip">Go straight on</span>
+            <span class="chip">It's next to / opposite</span>
+            <span class="chip">café / market / park</span>
+            <span class="chip">Excuse me, where is…?</span>
+            <span class="chip">near / far / here</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>Funchal Map Directions</h5>
+          <p>Use a simple map of central Funchal. Students give each other directions to real locations: the Mercado, the waterfront, a café. Relevant and practical — they know these places!</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>"Where's the nearest café?" — Survival English in Funchal</h5>
+          <p>Practise this key dialogue: "Excuse me! Is there a café near here?" "Yes! Go straight on. Turn right. It's next to the park." "Thank you so much!" "You're welcome!" Students practise in pairs. Teacher notes: this is exactly the kind of language they'll use on the outing in Week 5!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 13–15</span>
+        <div>
+          <div class="lesson-title-text">Weather, Hobbies &amp; Weekend Plans 🌤️</div>
+          <div class="lesson-subtitle">Weather Talk · Free Time · Future Plans (going to)</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Day 13 — Weather</div>
+          <h5>British Weather &amp; Small Talk</h5>
+          <p>Vocabulary: sunny, cloudy, rainy, windy, hot, cold, lovely day. Cultural note: British people LOVE talking about the weather — it's the perfect small talk! Teach: "Lovely day, isn't it?" / "Yes, beautiful!" Practise this classic British ritual.</p>
+          <div class="vocab-chips" style="margin-top:8px">
+            <span class="chip">What's the weather like?</span>
+            <span class="chip">It's sunny today!</span>
+            <span class="chip">Lovely, isn't it?</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Day 14 — Hobbies</div>
+          <h5>What Do You Do in Your Free Time?</h5>
+          <p>Vocabulary: reading, cooking, walking, watching TV, listening to music, gardening. Grammar: "I enjoy + -ing". Speaking: hobby survey — students ask 5 classmates and report back: "Ana loves cooking. João enjoys walking by the sea."</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Day 15 — Future</div>
+          <h5>Going to + Plans</h5>
+          <ul>
+            <li>"I'm going to visit my family."</li>
+            <li>"We're going to have tea together."</li>
+            <li>"What are you going to do this weekend?"</li>
+            <li>Fun planning: "This weekend I'm going to ___!"</li>
+          </ul>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment — Week 3</div>
+          <h5>Earl Grey &amp; the Story of a Tea</h5>
+          <p>Tell the story: Earl Grey tea is named after a British Prime Minister from the 1830s — Charles Grey. Legend says a Chinese diplomat gave him a gift: a special blend of tea with bergamot orange. Now it's one of Britain's most famous teas! Ask: "Do you know any other foods named after famous people?" Great discussion starter — and delicious if you can bring some Earl Grey!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- end week3 -->
+
+<!-- ═══════════════════════════════════════ WEEKS 4, 5, 6 SUMMARY -->
+<section class="section" id="week4">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-titles">
+      <h2>Week Four — British Life &amp; Traditions</h2>
+      <p>Deeper cultural immersion with language to match</p>
+    </div>
+  </div>
+  <div class="week-label">Days 16–20 — Overview</div>
+
+  <div class="lesson-card culture">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 16</span>
+        <div>
+          <div class="lesson-title-text">British Food &amp; Meal Times 🍳</div>
+          <div class="lesson-subtitle">Food Vocabulary · Meal Times · "I usually…"</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary</div>
+          <h5>British Food Classics</h5>
+          <div class="vocab-chips">
+            <span class="chip">Full English breakfast</span>
+            <span class="chip">fish and chips</span>
+            <span class="chip">beans on toast</span>
+            <span class="chip">scones with cream</span>
+            <span class="chip">Victoria sponge</span>
+            <span class="chip">shepherd's pie</span>
+          </div>
+          <p style="margin-top:8px">Students vote: "Would you eat this? Yes / No / Maybe!" Fun, opinionated, and great for practice.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Adverbs of Frequency</h5>
+          <ul>
+            <li>always / usually / sometimes / never</li>
+            <li>"I usually have breakfast at 8."</li>
+            <li>"I never eat beans on toast!"</li>
+            <li>"Do you always have tea in the morning?"</li>
+          </ul>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>High Tea vs Afternoon Tea — What's the Difference?</h5>
+          <p><strong>Afternoon Tea</strong> (posh): sandwiches, scones, cakes, served in hotels at 4 pm — for the upper classes historically. <strong>High Tea</strong> (working class): a proper meal with meat, bread, pie and — of course — tea, eaten at 5–6 pm. Show images of both. Ask: "Which would YOU prefer?" Vote as a class!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card culture">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 17–18</span>
+        <div>
+          <div class="lesson-title-text">British Traditions &amp; Celebrations 🎉</div>
+          <div class="lesson-subtitle">Holidays · Special Events · Talking About Celebrations</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Day 17 — Celebrations</div>
+          <h5>Special Days in Britain</h5>
+          <p>Topics: Christmas (crackers, pudding, carols), Bonfire Night (fireworks, toffee apples), Wimbledon (strawberries and cream!), The Queen's Jubilee. Show photos. Students talk about equivalent celebrations in Portugal or their own culture.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Day 18 — Comparison</div>
+          <h5>In My Country… / In Britain…</h5>
+          <p>Students complete sentence starters: "In Britain, people eat ___ at Christmas. In Portugal, we eat ___." "In Britain, children do ___. In my country, ___." Great for fluency, comparison, and cultural pride!</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Song — "Here Comes the Sun" by The Beatles</h5>
+          <p>Perfect for weather, seasons, and positivity. Activities: gap-fill worksheet, sing together on the second listen, identify positive feeling words. This song has beautiful, simple, repetitive language — ideal for A1-A2 learners. Discuss: "How does this song make you feel? What's your favourite season?"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card culture">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 19–20</span>
+        <div>
+          <div class="lesson-title-text">Health, Body &amp; "How Are You Really?" 💚</div>
+          <div class="lesson-subtitle">Body Parts · Health Expressions · Giving Advice</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Vocabulary</div>
+          <h5>Health &amp; Body Language</h5>
+          <div class="vocab-chips">
+            <span class="chip">I have a headache</span>
+            <span class="chip">I feel tired / great</span>
+            <span class="chip">You should rest</span>
+            <span class="chip">drink water / tea!</span>
+            <span class="chip">I'm fine, thank you</span>
+            <span class="chip">Not bad! / Pretty good!</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Tea as Medicine?</h5>
+          <p>In Britain (and many cultures!), tea is seen as a cure for almost everything: tired? Have a tea. Sad? Have a tea. Cold? Hot tea with honey and lemon! Ask: "What do people in your family do when they're sick? Any special drink or food?" Students share their home remedies. Warmth and laughter guaranteed.</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎬 Week 4 Wrap-Up</div>
+          <h5>English Passport — Page 3</h5>
+          <p>Students add: one British tradition they liked learning about, one thing they eat / drink when they feel sad, and their favourite English word from this week. Add to the class phrase wall!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- end week4 -->
+
+<section class="section" id="week5">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-titles">
+      <h2>Week Five — Out in Funchal!</h2>
+      <p>Putting English into action in the real world</p>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 21–22</span>
+        <div>
+          <div class="lesson-title-text">Outing Preparation — Getting Ready! 🗺️</div>
+          <div class="lesson-subtitle">Survival Phrases · Ordering · Asking for Information</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Key Phrases — Café</div>
+          <h5>Ordering at a Café</h5>
+          <div class="vocab-chips">
+            <span class="chip">Can I have…, please?</span>
+            <span class="chip">I'd like a…</span>
+            <span class="chip">What do you recommend?</span>
+            <span class="chip">Is this good?</span>
+            <span class="chip">The bill, please</span>
+            <span class="chip">Keep the change</span>
+          </div>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Key Phrases — Market</div>
+          <h5>Exploring the Mercado</h5>
+          <div class="vocab-chips">
+            <span class="chip">How much is this?</span>
+            <span class="chip">What is this called?</span>
+            <span class="chip">Is this local?</span>
+            <span class="chip">I'll take two, please</span>
+            <span class="chip">It smells wonderful!</span>
+          </div>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">🎭 Roleplay — Dress Rehearsal</div>
+          <h5>Practise the Outing in Class First</h5>
+          <p>Set up the classroom as a café. One table has a menu. One area is a "market stall" with pictures of fruit and vegetables. Students rotate through all scenarios: ordering a drink, asking the price of a fruit, asking directions to the bathroom. Teacher plays different characters. This preparation builds huge confidence before the real thing.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>What Will You Order? — Outing Planning</h5>
+          <p>Students choose their "outing menu" — what they plan to order or buy. They write it in English: "I am going to order a coffee and a pastel de nata. I am going to ask: 'How much is this?' and 'What is in this?'" Share with partner. Teacher gives a final confidence boost: "Your English is brilliant. You can do this!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card outing">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 23 — OUTING ⭐</span>
+        <div>
+          <div class="lesson-title-text">A Walk in Funchal — English in the Wild! 🌊</div>
+          <div class="lesson-subtitle">Real-World English · Café + Market + Promenade</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📍 Location Suggestion</div>
+          <h5>Funchal Outing Route</h5>
+          <ul>
+            <li><strong>Meet:</strong> Jardim Municipal (central, easy to find)</li>
+            <li><strong>Stop 1:</strong> Mercado dos Lavradores — practice market phrases</li>
+            <li><strong>Stop 2:</strong> A café on Rua da Carreira — order in English!</li>
+            <li><strong>Stop 3:</strong> Waterfront promenade — simple describe-what-you-see activity</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📋 Student Tasks</div>
+          <h5>Outing Challenge Card</h5>
+          <ul>
+            <li>Say "good morning!" to someone ✓</li>
+            <li>Order a drink in English ✓</li>
+            <li>Ask "how much?" for one item ✓</li>
+            <li>Describe one thing you see ✓</li>
+            <li>Say "thank you" to 3 people ✓</li>
+          </ul>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ After the Outing</div>
+          <h5>Reflection — "I Did It!" Session</h5>
+          <p>Back in class (or at a café table together!), students share: "I ordered ___." "I said ___ and the person said ___." "The hardest moment was ___. The best moment was ___." Teacher celebrates every single attempt. This session is gold — full of genuine, proud communication in English.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 24–25</span>
+        <div>
+          <div class="lesson-title-text">Talking About the Past 📸</div>
+          <div class="lesson-subtitle">Past Simple (regular) · Yesterday / Last week · Storytelling</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📐 Grammar Focus</div>
+          <h5>Past Simple — Regular Verbs</h5>
+          <ul>
+            <li>"Yesterday I visited the market."</li>
+            <li>"I ordered a coffee and it was delicious!"</li>
+            <li>"I walked to the café." (walk → walked)</li>
+            <li>"I talked to the waiter in English!"</li>
+          </ul>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>The Outing Story</h5>
+          <p>Each student tells the story of the outing in 4 sentences using past simple. They can draw a simple picture to help. Share with the group. Teacher writes key past tense verbs on the board as they come up naturally.</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Song — "Yesterday" by The Beatles</h5>
+          <p>Perfect follow-on from past tense! The Beatles are from Liverpool, England — brilliant cultural connection. Activities: listen and feel the mood, identify past tense verbs ("said", "believed"), gap-fill 5 key words. Discuss: "Do you have a yesterday — something from the past you remember?" Beautiful, emotional, memorable lesson.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- end week5 -->
+
+<section class="section" id="week6">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-titles">
+      <h2>Week Six — Celebrations &amp; Goodbyes</h2>
+      <p>Final revision, achievements, and a proper farewell tea party</p>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Days 26–28</span>
+        <div>
+          <div class="lesson-title-text">My English Journey — Revision Week</div>
+          <div class="lesson-subtitle">Recycling all key language · Student-led activities</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">📖 Day 26</div>
+          <h5>Quiz Show — "English &amp; Tea!"</h5>
+          <p>Teams compete in a friendly quiz covering all 6 weeks: vocabulary rounds, grammar questions, cultural knowledge ("What is Afternoon Tea?"), speaking challenges ("Say 3 things about your family in 30 seconds!"), and a bonus song round. Fun, celebratory, and genuinely educational.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">📖 Day 27</div>
+          <h5>My Favourite English Moments</h5>
+          <p>Students choose their top 3 moments from the course. Write in past tense: "My favourite day was ___. I learned ___. I felt ___." Share with the class. Teacher documents these and could compile a class memory booklet.</p>
+        </div>
+        <div class="activity-block full">
+          <div class="act-label">💬 Day 28 — Conversations</div>
+          <h5>Speed Conversations — "English Café"</h5>
+          <p>Students rotate every 3 minutes and have a short conversation using any language from the course. Topics on cards: "Tell me about your family." / "What do you do at the weekend?" / "Describe your home." / "What's your favourite English word?" Teacher circulates and praises freely.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 29</span>
+        <div>
+          <div class="lesson-title-text">What Next? — Continuing Your English 🚀</div>
+          <div class="lesson-subtitle">Future Plans · Learning Beyond the Course</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block">
+          <div class="act-label">💬 Speaking Activity</div>
+          <h5>My English Future Plans</h5>
+          <p>"I'm going to watch English films." / "I'm going to listen to English songs." / "I'm going to speak English when tourists visit Funchal." Students make 3 realistic plans and share. Teacher provides a "Continue Learning" resource card with simple suggestions (apps, songs, films at their level).</p>
+        </div>
+        <div class="activity-block tea-moment full">
+          <div class="act-label">☕ Tea Moment</div>
+          <h5>Penultimate Tea — Letter to My Future Self</h5>
+          <p>Students write a short letter in simple English to their future self, to be opened in 6 months: "Dear [name], Today I finished my English course. I can now say ___. I feel ___. I am going to ___. Keep going! Love, [name]." Read aloud if they wish. Moving, personal, and deeply motivating.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lesson-card outing">
+    <div class="lesson-head" onclick="toggleLesson(this)">
+      <div class="lesson-info">
+        <span class="day-tag">Day 30 — FINAL ⭐</span>
+        <div>
+          <div class="lesson-title-text">The Grand Farewell Tea Party 🫖🎊</div>
+          <div class="lesson-subtitle">Celebration · Certificates · Memories</div>
+        </div>
+      </div>
+      <div class="lesson-toggle">▾</div>
+    </div>
+    <div class="lesson-body">
+      <div class="activity-grid">
+        <div class="activity-block full">
+          <div class="act-label">🎉 Final Session</div>
+          <h5>A Proper British Tea Party</h5>
+          <p>Set up the classroom as a real tea party! If possible, bring: tea (different types), biscuits, simple scones. Students take turns being "host" — offering tea to classmates: "Would you like some tea?" "May I offer you a biscuit?" "How do you take your tea?" Every student participates. Warm, joyful, full of English.</p>
+        </div>
+        <div class="activity-block">
+          <div class="act-label">🏆 Certificates</div>
+          <h5>"I Speak English!" Ceremony</h5>
+          <p>Teacher calls each student's name. As they receive their certificate, they say ONE thing in English they're proud of. Teacher gives each student a personal compliment. Applause for everyone. This is the heart of the course — pride, confidence, community.</p>
+        </div>
+        <div class="activity-block tea-moment">
+          <div class="act-label">☕ Final Tea Moment</div>
+          <h5>The Last Cup</h5>
+          <p>While enjoying tea together, each student reads ONE sentence from their "Letter to My Future Self." Optional — but deeply memorable. End with: "You are all English speakers now. Come back and keep learning. Goodbye — and thank you!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- end week6 -->
+
+<!-- ═══════════════════════════════════════ SECTION: RECIPES -->
+<section class="section" id="recipes">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-titles">
+      <h2>Tea &amp; Recipes</h2>
+      <p>Simple, beautiful, and made for the classroom</p>
+    </div>
+  </div>
+
+  <div class="recipe-card">
+    <div class="recipe-head">
+      <div class="recipe-icon">🫖</div>
+      <div>
+        <h3>How to Make a Perfect Cup of Tea</h3>
+        <p>The most British thing you will ever do</p>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <h4>You Need:</h4>
+        <ul>
+          <li>1 teabag (English Breakfast or Earl Grey)</li>
+          <li>Fresh cold water</li>
+          <li>A kettle</li>
+          <li>A mug</li>
+          <li>Milk (optional)</li>
+          <li>Sugar (optional)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>How to Make It:</h4>
+        <ol>
+          <li>Fill the kettle with cold water.</li>
+          <li>Boil the kettle.</li>
+          <li>Put the teabag in your mug.</li>
+          <li>Pour the hot water into the mug.</li>
+          <li>Wait 3–4 minutes. (This is called "brewing"!)</li>
+          <li>Remove the teabag. Don't squeeze it — it makes the tea bitter!</li>
+          <li>Add milk first OR after — this is a famous British debate! ☕</li>
+          <li>Add sugar if you like.</li>
+          <li>Enjoy! Say: "Lovely cup of tea!"</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cultural-note">
+    <div class="cn-label">☕ Cultural Note — Milk First or After?</div>
+    <p>In Britain, people argue about whether milk goes in before or after the tea! "Milk in first" (MIF) was historically seen as a sign of lower social class (cheap cups would crack with boiling water). Today it's just a preference — but it's still a fun debate! Ask your students: "Which do you prefer?"</p>
+  </div>
+
+  <div class="recipe-card">
+    <div class="recipe-head" style="background: var(--sage);">
+      <div class="recipe-icon">🧁</div>
+      <div>
+        <h3>Simple British Scones</h3>
+        <p>The essential companion to Afternoon Tea</p>
+      </div>
+    </div>
+    <div class="recipe-body">
+      <div>
+        <h4>Ingredients (makes 8):</h4>
+        <ul>
+          <li>225g self-raising flour</li>
+          <li>55g butter (cold, cut into pieces)</li>
+          <li>25g sugar</li>
+          <li>150ml milk</li>
+          <li>Pinch of salt</li>
+          <li>Clotted cream &amp; jam to serve</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Steps:</h4>
+        <ol>
+          <li>Mix flour and salt in a bowl.</li>
+          <li>Add butter. Rub with your fingers until it looks like breadcrumbs.</li>
+          <li>Add sugar. Mix.</li>
+          <li>Add milk slowly. Mix until you have soft dough.</li>
+          <li>Roll out gently — about 2 cm thick.</li>
+          <li>Cut into rounds with a glass or cutter.</li>
+          <li>Bake at 220°C for 12–15 minutes until golden.</li>
+          <li>Cool slightly. Serve with cream and jam!</li>
+          <li>Debate: Cream first or jam first? (Another British argument! 😄)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cultural-note">
+    <div class="cn-label">🌹 Cultural Note — Cream Tea</div>
+    <p>A "Cream Tea" means scones with clotted cream and jam — plus tea, of course! In Devon, they put cream first, then jam. In Cornwall, jam first, then cream. The two counties have argued about this for hundreds of years! It's one of England's most delightful, harmless disputes.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION: SONGS -->
+<section class="section" id="songs">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-titles">
+      <h2>Songs &amp; Music</h2>
+      <p>Clear, meaningful, and perfect for A1–A2 ears</p>
+    </div>
+  </div>
+
+  <div class="song-card">
+    <div class="song-icon">🎵</div>
+    <div>
+      <h4>"Here Comes the Sun" — The Beatles</h4>
+      <div class="artist">George Harrison · Clear, slow, optimistic · Perfect A1</div>
+      <span class="activity-tag">Gap Fill</span>
+      <span class="activity-tag">Vocabulary: seasons</span>
+      <span class="activity-tag">Mood Discussion</span>
+      <p>Use in Week 4. Listen twice. Gap fill: 6 simple words (sun, long, little, fine, alright, coming). Discuss: "How do you feel when the sun comes out? What season do you love?" The simplicity and warmth of this song make it unforgettable at any level.</p>
+    </div>
+  </div>
+
+  <div class="song-card">
+    <div class="song-icon">🎵</div>
+    <div>
+      <h4>"Can't Help Falling in Love" — Elvis Presley</h4>
+      <div class="artist">Slow, romantic, clear pronunciation · Great for A1 listening</div>
+      <span class="activity-tag">Listening for Emotion</span>
+      <span class="activity-tag">Key Phrases</span>
+      <span class="activity-tag">Simple Vocab</span>
+      <p>Use in Week 1. No gap fill needed first time — just listen and feel. The vocabulary is simple and emotional. Students often already know this song. Teach: "wise men", "fools rush in", "take my hand". Discuss: "Do you know this song? How does it make you feel?"</p>
+    </div>
+  </div>
+
+  <div class="song-card">
+    <div class="song-icon">🎵</div>
+    <div>
+      <h4>"Yesterday" — The Beatles</h4>
+      <div class="artist">Paul McCartney · Simple past tense · Beautiful and meaningful</div>
+      <span class="activity-tag">Past Simple Verbs</span>
+      <span class="activity-tag">Gap Fill</span>
+      <span class="activity-tag">Emotional Discussion</span>
+      <p>Use in Week 5 after the outing and past tense lessons. Identify past verbs: "seemed", "said", "believed". Gap fill: 5 words. Discussion: "Do you have a 'yesterday' — a memory from the past?" Links beautifully to writing about memories. Emotionally rich and linguistically perfect.</p>
+    </div>
+  </div>
+
+  <div class="song-card">
+    <div class="song-icon">🎵</div>
+    <div>
+      <h4>"What a Wonderful World" — Louis Armstrong</h4>
+      <div class="artist">Slow, descriptive, full of colours and nature words</div>
+      <span class="activity-tag">Descriptive Vocabulary</span>
+      <span class="activity-tag">Colours</span>
+      <span class="activity-tag">Nature Words</span>
+      <p>Use in Week 3 alongside weather/nature topics. Teaches colours (red roses, green trees, blue skies), basic nature vocabulary, and the structure "I see ___." After listening, students write their own "What a Wonderful World" verse about Madeira! Wonderful sense of place and creativity.</p>
+    </div>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Teacher Tip — Using Songs at A1-A2</div>
+    <p>Always play a song at least twice. First listen: just feel the music, no task. Second listen: do the activity (gap fill, identify words). Third listen (optional): sing along! Keep gap-fill tasks to 5–8 words maximum. Focus on words students can actually use, not every word in the song. Never test — always explore together.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION: POEM -->
+<section class="section" id="poem">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-titles">
+      <h2>A Simple Poem</h2>
+      <p>Written especially for this course — clear, warm, and A1-accessible</p>
+    </div>
+  </div>
+
+  <div class="poem-box">
+    <h3>Course Poem — "A Cup of English"</h3>
+    <div class="poem-lines">
+      A cup of tea, warm in my hand,<br>
+      A word in English — I understand.<br>
+      <br>
+      Good morning, hello, how are you today?<br>
+      I'm learning to speak in a new, lovely way.<br>
+      <br>
+      The sun is shining, the kettle sings,<br>
+      English is easy — it flies on wings.<br>
+      <br>
+      I like, I love, I can, I do,<br>
+      My English is growing, and so are you.
+    </div>
+    <div class="poem-author">— Written for English &amp; Tea, Funchal ☕</div>
+  </div>
+
+  <div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+    <div class="activity-block">
+      <div class="act-label">📖 Comprehension Activity</div>
+      <h5>Simple Questions</h5>
+      <ul>
+        <li>What is warm in the poet's hand?</li>
+        <li>What is the poet learning?</li>
+        <li>Is English easy or hard in the poem?</li>
+        <li>What are two things the sun does?</li>
+        <li>How does the poem make you feel?</li>
+      </ul>
+    </div>
+    <div class="activity-block">
+      <div class="act-label">💬 Speaking Activity</div>
+      <h5>My English Poem — Write Your Own!</h5>
+      <p>Students write one verse (2–4 lines) about their English learning journey. Teacher provides a skeleton: "I like ___. I can ___. English is ___. And so am I!" Share aloud. Post on the classroom wall. Beautiful and confidence-building.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION: ROLEPLAY -->
+<section class="section" id="roleplay">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-titles">
+      <h2>Conversation Practice</h2>
+      <p>Real situations, real confidence, real English</p>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="rp-num">1</div>
+    <div>
+      <h4>At the Café ☕</h4>
+      <p>Customer orders a drink and food. Waiter asks questions about milk, sugar, preference. Bill is requested at the end. Change roles!</p>
+      <div class="phrases">
+        <span class="phrase-chip">"Can I have a tea, please?"</span>
+        <span class="phrase-chip">"With milk or without?"</span>
+        <span class="phrase-chip">"And anything to eat?"</span>
+        <span class="phrase-chip">"The bill, please!"</span>
+        <span class="phrase-chip">"Thank you, enjoy!"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="rp-num">2</div>
+    <div>
+      <h4>Asking for Directions 📍</h4>
+      <p>Tourist is lost in Funchal. Local student helps with directions using landmarks they know. Make it funny — tourist is very confused!</p>
+      <div class="phrases">
+        <span class="phrase-chip">"Excuse me! Where is the market?"</span>
+        <span class="phrase-chip">"Go straight on. Turn left."</span>
+        <span class="phrase-chip">"Is it far?" "No, five minutes!"</span>
+        <span class="phrase-chip">"Thank you so much!"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="rp-num">3</div>
+    <div>
+      <h4>Meeting Someone New 👋</h4>
+      <p>Two strangers meet at a language course (or a tea party!). They introduce themselves, ask where they're from, what they do, what they like.</p>
+      <div class="phrases">
+        <span class="phrase-chip">"Hi! I'm _. And you?"</span>
+        <span class="phrase-chip">"Where are you from?"</span>
+        <span class="phrase-chip">"What do you do?"</span>
+        <span class="phrase-chip">"Do you like tea?"</span>
+        <span class="phrase-chip">"Nice to meet you!"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="rp-num">4</div>
+    <div>
+      <h4>On the Phone 📞</h4>
+      <p>Simple phone call: booking a table at a restaurant or café. Requires concentration and no facial cues — a real challenge and great for confidence!</p>
+      <div class="phrases">
+        <span class="phrase-chip">"Hello! I'd like to book a table."</span>
+        <span class="phrase-chip">"For how many people?"</span>
+        <span class="phrase-chip">"For two, please. At 3 o'clock."</span>
+        <span class="phrase-chip">"What's your name?" "It's _."</span>
+        <span class="phrase-chip">"See you then! Goodbye!"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="rp-num">5</div>
+    <div>
+      <h4>Small Talk &amp; British Weather ☀️🌧️</h4>
+      <p>Two people waiting for something (bus, tea). They chat about the weather, weekend plans, and something they like. Classic British small talk!</p>
+      <div class="phrases">
+        <span class="phrase-chip">"Lovely day, isn't it?"</span>
+        <span class="phrase-chip">"Beautiful! Very sunny for Madeira!"</span>
+        <span class="phrase-chip">"Any plans for the weekend?"</span>
+        <span class="phrase-chip">"I'm going to the beach! You?"</span>
+        <span class="phrase-chip">"Me too! How wonderful!"</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Teacher Tip — Running Roleplays</div>
+    <p>Always model the roleplay yourself first — with another student or a puppet/toy. Give students time to read and prepare before performing (even 2 minutes helps enormously). Allow students to use their cards — this removes fear and increases participation. Praise the ATTEMPT, not the accuracy. At A1–A2, courage is the most important skill.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION: OUTING -->
+<section class="section" id="outing">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-titles">
+      <h2>The Funchal Outing</h2>
+      <p>English in the real world — the highlight of the course</p>
+    </div>
+  </div>
+
+  <div class="outing-section">
+    <h3>🌊 A Morning in Funchal</h3>
+    <p class="outing-sub">Mercado dos Lavradores · A local café · The promenade</p>
+    <div class="outing-phases">
+      <div class="outing-phase">
+        <h4>Before — In Class</h4>
+        <ul>
+          <li>Practise all key ordering phrases</li>
+          <li>Review directions vocabulary</li>
+          <li>Give students the Outing Challenge Card</li>
+          <li>Discuss: "What will you order?"</li>
+          <li>Confidence booster: "You CAN do this!"</li>
+          <li>Set groups of 2–3 so no one feels alone</li>
+        </ul>
+      </div>
+      <div class="outing-phase">
+        <h4>During — Out &amp; About</h4>
+        <ul>
+          <li>Visit the Mercado: ask prices, buy one item</li>
+          <li>Order at a café in English</li>
+          <li>Say "good morning" to at least one person</li>
+          <li>Describe one thing you see to your partner</li>
+          <li>Take a photo of one "English thing" (sign, menu)</li>
+          <li>Teacher circulates — supportive, not correcting</li>
+        </ul>
+      </div>
+      <div class="outing-phase">
+        <h4>After — Back in Class</h4>
+        <ul>
+          <li>Share stories: "What did you order?"</li>
+          <li>"What was the hardest part?"</li>
+          <li>"What surprised you?"</li>
+          <li>Write 3 sentences in past tense</li>
+          <li>Add one new word to the class phrase wall</li>
+          <li>CELEBRATE: applause for everyone!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SECTION: TEACHER TIPS -->
+<section class="section" id="teacher">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div class="section-titles">
+      <h2>Teacher Support</h2>
+      <p>Guidance, timing, and the art of teaching with warmth</p>
+    </div>
+  </div>
+
+  <div class="overview-grid" style="margin-bottom:28px">
+    <div class="overview-card">
+      <div class="card-icon">⏱️</div>
+      <h4>Session Timing Guide</h4>
+      <p>Warm-up: 10 min · Vocabulary: 15 min · Grammar: 10 min · Speaking: 20 min · Listening/Reading: 10 min · Tea Moment: 15 min · Wrap-up: 10 min</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">🐢</div>
+      <h4>Slow Down</h4>
+      <p>Speak slowly and clearly. Pause between sentences. Repeat key words naturally. Never rush — a patient teacher creates confident students.</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">👁️</div>
+      <h4>Visual Support</h4>
+      <p>Always have images, flashcards, or objects. Write key words on the board. Use gestures and mime freely. Adults learn beautifully with visual anchors.</p>
+    </div>
+    <div class="overview-card">
+      <div class="card-icon">🌟</div>
+      <h4>Celebrate Everything</h4>
+      <p>"Excellent!" "Well done!" "Your English is growing!" Adult learners carry years of self-doubt. Every correct word is a small triumph worth celebrating.</p>
+    </div>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — Creating a Safe Space</div>
+    <p>Set a class rule on Day 1: "We are all learning. We make mistakes. Mistakes are good — they mean we are trying. We never laugh AT someone, we laugh WITH them." Write this on the board. Refer back to it whenever a student seems embarrassed. Safety comes before learning.</p>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — Handling Different Levels Within the Group</div>
+    <p>In any A1–A2 class, some students will be faster. Give advanced students the job of "helper" or ask them to extend their answers: "Can you say that in TWO sentences?" Give slower students shorter, simpler tasks and praise every single contribution. Never compare students to each other.</p>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — The Tea Moment Is Non-Negotiable</div>
+    <p>Every Tea Moment should feel genuinely relaxed. Put the pens away. If possible, have actual tea on the table. Allow students to speak Portuguese for 30 seconds to understand a cultural point — then back to English. This "breathing space" is where real learning consolidates and confidence blooms.</p>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — Repetition Is Not Boring, It Is Kind</div>
+    <p>At A1 level, students need to hear and say a phrase many times before it becomes natural. Revisit key expressions from previous weeks in every warm-up. Play the same songs again. Re-read the poem. What feels repetitive to the teacher feels reassuringly familiar and exciting to the learner ("I know this one!").</p>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — The Class Phrase Wall</div>
+    <p>From Day 1, have a dedicated wall space (or large paper) where students add their favourite phrase each week on a sticky note. By Week 6, this wall is covered. It's a visual record of everything they've learned — wonderfully motivating. On the last day, each student takes home their own sticky notes as a souvenir.</p>
+  </div>
+
+  <div class="teacher-tip">
+    <div class="tt-label">🎓 Tip — Error Correction at A1–A2</div>
+    <p>Never interrupt a student who is speaking to correct an error. Wait, listen, encourage. When they finish, you can gently "echo correct": if they say "Yesterday I go to market", you say warmly "Oh, you WENT to the market! How lovely!" — the correct form is modelled without shame. This technique preserves dignity and still teaches.</p>
+  </div>
+
+</section>
+
+</main><!-- end container -->
+
+<footer>
+  <p style="font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 8px; color: var(--cream);">English &amp; Tea ☕</p>
+  <p>A complete 30-hour A1–A2 Summer English Course · Designed for <strong>Funchal, Madeira</strong></p>
+  <p style="margin-top:8px">Language grows in good company, with a warm cup in hand.</p>
+  <p style="margin-top: 16px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;">30 Hours · 6 Weeks · 5 Sessions · 90 Minutes Each</p>
+</footer>
+
+<script>
+function toggleLesson(head) {
+  const card = head.parentElement;
+  card.classList.toggle('open');
+}
+// Open the first lesson by default (already done in HTML)
+// Smooth scroll for nav links
+document.querySelectorAll('.toc-bar a').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
